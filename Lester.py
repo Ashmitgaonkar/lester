@@ -1,7 +1,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import os
 import json, datetime, random, ast, operator, urllib.request, re
-
+IST = datetime.timezone(datetime.timedelta(hours=5,minutes=30))
 GROQ_KEY = os.environ.get("GROQ_KEY","")
 
 PAGE = """<!DOCTYPE html>
@@ -70,8 +70,8 @@ def ask_ai(q):
 
 def lester_reply(q):
     q=q.lower().strip()
-    if 'time' in q: return 'The time is '+datetime.datetime.now().strftime('%I:%M %p')
-    if 'date' in q: return 'Today is '+datetime.datetime.now().strftime('%A, %d %B %Y')
+    if 'time' in q: return 'The time is '+datetime.datetime.now(IST).strftime('%I:%M %p')
+    if 'date' in q: return 'Today is '+datetime.datetime.now(IST).strftime('%A, %d %B %Y')
     if 'hello' in q or q=='hi': return 'Hello! I am Lester. How can I help you?'
     if 'your name' in q: return 'My name is Lester, your voice assistant made in Python.'
     if 'joke' in q: return random.choice([
